@@ -75,3 +75,5 @@ The test evidence in `docs/screenshots/` was rendered from run logs, not capture
   per end user yet (next step: Snowflake row access policies and masking policies); retries are capped at 3.
 - What dbt adds: the agent's schema is a tested contract (unique, not null, accepted values, relationships).
 - What Snowpark adds: per-customer features computed inside Snowflake (pushdown), not pulled to the app.
+
+License: MIT
