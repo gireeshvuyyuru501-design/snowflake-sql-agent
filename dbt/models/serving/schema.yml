@@ -1,0 +1,30 @@
+version: 2
+
+models:
+  - name: v_orders
+    description: Orders available to the Text-to-SQL agent. No PII.
+    columns:
+      - name: order_id
+        tests: [unique, not_null]
+      - name: customer_id
+        tests:
+          - not_null
+          - relationships:
+              to: ref('v_customers')
+              field: customer_id
+      - name: status
+        tests:
+          - accepted_values:
+              values: ["PLACED", "SHIPPED", "DELIVERED", "CANCELLED"]
+      - name: amount_usd
+        tests: [not_null]
+
+  - name: v_customers
+    description: Customers available to the agent. Email and name are excluded on purpose.
+    columns:
+      - name: customer_id
+        tests: [unique, not_null]
+      - name: segment
+        tests:
+          - accepted_values:
+              values: ["SMB", "MID_MARKET", "ENTERPRISE"]

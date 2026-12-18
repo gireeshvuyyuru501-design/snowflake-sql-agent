@@ -1,0 +1,15 @@
+# Copy to ~/.dbt/profiles.yml (never commit real credentials).
+# dbt builds the SERVING views, so it runs as SYSADMIN, not as the agent's read-only role.
+text2sql_serving:
+  target: dev
+  outputs:
+    dev:
+      type: snowflake
+      account: "{{ env_var('SNOWFLAKE_ACCOUNT') }}"
+      user: "{{ env_var('DBT_USER') }}"
+      password: "{{ env_var('DBT_PASSWORD') }}"
+      role: SYSADMIN
+      warehouse: TEXT2SQL_WH
+      database: TEXT2SQL_DEMO
+      schema: SERVING
+      threads: 2

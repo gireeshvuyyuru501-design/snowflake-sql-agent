@@ -1,0 +1,12 @@
+.env
+audit/
+__pycache__/
+.pytest_cache/
+*.pyc
+.venv/
+dbt/target/
+dbt/logs/
+dbt/dbt_packages/
+
+# Local run logs (may contain account ids or ARNs): keep them out of git
+docs/run-logs/

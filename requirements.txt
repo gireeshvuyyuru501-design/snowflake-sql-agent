@@ -1,0 +1,7 @@
+-r requirements-ci.txt
+langchain
+langchain-anthropic
+snowflake-connector-python
+snowflake-snowpark-python
+dbt-snowflake
+python-dotenv

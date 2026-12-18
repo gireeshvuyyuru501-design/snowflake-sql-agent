@@ -1,0 +1,9 @@
+version: 2
+
+sources:
+  - name: raw
+    database: TEXT2SQL_DEMO
+    schema: RAW
+    tables:
+      - name: customers
+      - name: orders

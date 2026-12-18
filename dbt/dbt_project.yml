@@ -1,0 +1,12 @@
+name: text2sql_serving
+version: "1.0.0"
+config-version: 2
+profile: text2sql_serving
+
+model-paths: ["models"]
+
+models:
+  text2sql_serving:
+    serving:
+      +materialized: view
+      +schema: SERVING
